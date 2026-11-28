@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble Run — The Great Turkey Escape</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 22px 14px;
+    background: radial-gradient(1200px 700px at 50% 20%, #4a2c14, #241304 70%);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #f5e7ce;
+  }
+  .stage {
+    width: min(1280px, 100%);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #ff9e64;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 3px #5d3a1e;
+    touch-action: none;
+    cursor: pointer;
+  }
+  .hint {
+    margin: 0;
+    text-align: center;
+    font-size: 15px;
+    opacity: 0.85;
+  }
+  .hint strong { color: #ffd34d; }
+  /* Screenshot mode (?shot=...): the canvas fills the whole viewport, edge to edge. */
+  body.shot { padding: 0; }
+  body.shot .stage { width: 100vw; }
+  body.shot canvas { border-radius: 0; box-shadow: none; }
+  body.shot .hint { display: none; }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <canvas id="game" width="1280" height="720" aria-label="Gobble Run game canvas"></canvas>
+  </main>
+  <p class="hint"><strong>Space / click</strong> jump (twice = wing flap) &middot; <strong>&darr; / S</strong> duck the knives &middot; <strong>Enter</strong> start &middot; <strong>R</strong> restart</p>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
